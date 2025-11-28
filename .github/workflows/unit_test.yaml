@@ -1,0 +1,38 @@
+name: Unit Test
+
+on:
+  pull_request:
+    paths:
+      - 'vqpy/**'
+      - 'test/**'
+      - 'setup.py'
+      - 'pyproject.toml'
+      - '.github/workflows/**'
+
+jobs:
+  unit-tests:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v3
+
+      - name: Set up Python
+        uses: actions/setup-python@v4
+        with:
+          python-version: "3.8"
+
+      - name: Install Dependencies
+        shell: bash
+        run: |
+          pip install torch torchvision numpy==1.23.5 cython pandas
+          pip install pytest
+
+      - name: install vqpy
+        shell: bash
+        run: |
+          pip install . -v
+
+      - name: unit tests
+        shell: bash
+        run: |
+          pytest test/unit_tests
